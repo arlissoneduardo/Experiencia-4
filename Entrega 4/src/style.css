@@ -1,0 +1,69 @@
+/* Variáveis para Temas (WCAG 2.1 AA Contraste: 4.5:1) */
+:root {
+    /* Padrão: Claro */
+    --color-text: #1a1a1a;
+    --color-background: #ffffff;
+    --color-primary: #007bff;
+    --color-border: #cccccc;
+}
+
+/* Modo Escuro */
+.theme-dark {
+    --color-text: #f0f0f0; /* Garante alto contraste com o fundo escuro */
+    --color-background: #121212;
+    --color-primary: #4da6ff;
+    --color-border: #444444;
+}
+
+/* Alto Contraste */
+.theme-high-contrast {
+    --color-text: #ffff00; /* Cores muito contrastantes */
+    --color-background: #000000;
+    --color-primary: #ffffff;
+    --color-border: #ffffff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* Foco Visível para Navegação por Teclado (WCAG) */
+a:focus, button:focus, input:focus {
+    outline: 3px solid var(--color-primary); /* Foco robusto e visível */
+    outline-offset: 2px;
+}
+
+/* Links (Garantindo Contraste) */
+a {
+    color: var(--color-primary);
+}
+
+a:hover, a:active {
+    text-decoration: underline;
+}
+
+/* Skip Link (Pular para Conteúdo) */
+.skip-link {
+    position: absolute;
+    left: -9999px; /* Esconde o link por padrão */
+    padding: 10px;
+    background: var(--color-primary);
+    color: var(--color-background);
+    text-decoration: none;
+    z-index: 1000;
+}
+
+.skip-link:focus {
+    left: 10px; /* Mostra o link ao receber foco */
+}
+
+/* Formulário e Botões */
+input[type="text"], input[type="email"], button {
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    background-color: var(--color-background);
+}

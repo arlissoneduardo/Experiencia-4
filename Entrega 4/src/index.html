@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Acessível WCAG AA</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body class="theme-light"> <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    
+    <header role="banner">
+        <nav role="navigation" aria-label="Navegação Principal">
+            <ul>
+                <li><a href="#about" tabindex="0">Sobre</a></li>
+                <li><a href="#services" tabindex="0">Serviços</a></li>
+                <li>
+                    <button id="theme-toggle" aria-live="polite" aria-label="Alternar para Modo Escuro" tabindex="0">
+                        ☀️ Modo Escuro
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <h1>Título Principal com Bom Contraste</h1>
+        
+        <section id="accessibility-info" aria-labelledby="acc-title">
+            <h2 id="acc-title">Recursos de Acessibilidade</h2>
+            <p>Este texto tem um contraste de cor de fundo e fonte que atende ao mínimo de **4.5:1** (WCAG AA) para texto normal.</p>
+            
+            <form aria-label="Formulário de Contato Simples">
+                <div class="form-group">
+                    <label for="name">Nome:</label>
+                    <input type="text" id="name" name="name" required aria-required="true" tabindex="0">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email (Obrigatório):</label>
+                    <input type="email" id="email" name="email" required aria-required="true" tabindex="0">
+                </div>
+                <button type="submit" tabindex="0">Enviar Mensagem</button>
+            </form>
+        </section>
+    </main>
+    
+    <footer role="contentinfo">
+        <p>&copy; 2025 - Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
